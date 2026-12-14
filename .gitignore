@@ -3,6 +3,8 @@ dist/
 
 # generated types
 .astro/
+.taste-skill/
+.vscode/
 
 # dependencies
 node_modules/
