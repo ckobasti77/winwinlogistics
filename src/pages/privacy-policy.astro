@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../config/site';
+---
+
+<Layout
+  title={`Privacy Policy | ${siteConfig.companyName}`}
+  description={`Privacy Policy for ${siteConfig.companyName}, including driver application data collection and SMS communications.`}
+  solidNav={true}
+>
+  <article class="pt-32 pb-24 sm:pt-36">
+    <div class="mx-auto max-w-3xl px-5 sm:px-8">
+      <div class="mb-10 border-b border-border pb-8">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 text-sm font-medium text-ink-secondary transition-colors hover:text-accent"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          Back to {siteConfig.companyName}
+        </a>
+
+        <h1 class="mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+          Privacy Policy
+        </h1>
+
+        <p class="mt-5 max-w-[68ch] text-lg leading-relaxed text-ink-secondary">
+          {siteConfig.companyName} respects your privacy and is committed to protecting your personal information.
+        </p>
+      </div>
+
+      <div class="space-y-10 text-base leading-relaxed text-ink-secondary">
+        <section>
+          <h2 class="font-display text-2xl font-bold text-ink">
+            Information Collection
+          </h2>
+          <p class="mt-3 max-w-[68ch]">
+            We collect information voluntarily submitted through our website, including names, phone numbers, email addresses, ZIP codes, and professional driving experience.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-bold text-ink">
+            Use of Information
+          </h2>
+          <p class="mt-3 max-w-[68ch]">
+            We use this information to respond to inquiries, process driver applications, coordinate interviews, and communicate regarding employment and onboarding.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-bold text-ink">
+            Information Sharing
+          </h2>
+          <div class="mt-3 max-w-[68ch] space-y-4">
+            <p>
+              Personal information may be shared with authorized service providers when necessary to process applications or comply with legal obligations.
+            </p>
+            <p class="rounded-sm border border-border bg-surface p-4 font-medium text-ink">
+              Mobile opt-in information and SMS consent are not shared with affiliates or third parties for their own use.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-bold text-ink">
+            SMS Communications
+          </h2>
+          <p class="mt-3 max-w-[68ch]">
+            Message frequency may vary. Message and data rates may apply. You may unsubscribe at any time by replying STOP. For assistance, reply HELP.
+          </p>
+          <p class="mt-3 max-w-[68ch]">
+            For full details on text messaging, please review our{' '}
+            <a href="/sms-terms" class="font-semibold text-ink editorial-link">
+              SMS Terms &amp; Conditions
+            </a>.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-bold text-ink">
+            Data Protection
+          </h2>
+          <p class="mt-3 max-w-[68ch]">
+            We take reasonable measures to protect personal information from unauthorized access.
+          </p>
+        </section>
+
+        <section class="rounded-sm border border-border bg-surface p-6 sm:p-8">
+          <h2 class="font-display text-2xl font-bold text-ink">
+            Contact Information
+          </h2>
+          <dl class="mt-4 space-y-3 text-base text-ink-secondary">
+            <div>
+              <dt class="sr-only">Company</dt>
+              <dd class="font-display text-lg font-semibold text-ink">
+                {siteConfig.legalName}
+              </dd>
+            </div>
+            <div class="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+              <dt class="font-semibold text-ink">Address:</dt>
+              <dd>{siteConfig.address}</dd>
+            </div>
+            <div class="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+              <dt class="font-semibold text-ink">Email:</dt>
+              <dd>
+                <a href={siteConfig.emailHref} class="text-ink editorial-link">
+                  {siteConfig.email}
+                </a>
+              </dd>
+            </div>
+            <div class="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+              <dt class="font-semibold text-ink">Phone:</dt>
+              <dd>
+                <a href={siteConfig.recruitmentPhoneHref} class="font-mono text-ink tabular-nums editorial-link">
+                  {siteConfig.recruitmentPhone}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </article>
+</Layout>

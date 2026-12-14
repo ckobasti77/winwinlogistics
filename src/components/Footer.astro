@@ -1,0 +1,97 @@
+---
+import { siteConfig } from '../config/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/10 bg-navy-deep text-white">
+  <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
+    <div class="grid gap-12 md:grid-cols-12">
+      <!-- Brand & Summary -->
+      <div class="md:col-span-5">
+        <a href="/#home" class="inline-flex items-center gap-3">
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-sm bg-accent text-white"
+            aria-hidden="true"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M3 7l4.5 10L12 7l4.5 10L21 7" />
+            </svg>
+          </span>
+          <span class="font-display text-xl font-bold tracking-tight text-white">
+            {siteConfig.companyName}
+          </span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
+          Interstate dry van, dedicated contract, and time-critical freight transportation across the United States.
+        </p>
+        <div class="mt-6 space-y-1.5 text-sm text-slate-300">
+          <p>{siteConfig.address}</p>
+          <p>
+            Recruitment:{' '}
+            <a
+              href={siteConfig.recruitmentPhoneHref}
+              class="font-mono text-white tabular-nums underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-accent"
+            >
+              {siteConfig.recruitmentPhone}
+            </a>
+          </p>
+          <p>
+            Email:{' '}
+            <a
+              href={siteConfig.emailHref}
+              class="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-accent"
+            >
+              {siteConfig.email}
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="md:col-span-3 md:col-start-7">
+        <h3 class="font-display text-sm font-semibold tracking-wide text-white uppercase">
+          Navigation
+        </h3>
+        <ul class="mt-4 space-y-3 text-sm text-slate-300">
+          {siteConfig.navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="transition-colors duration-150 hover:text-white"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Legal & Compliance -->
+      <div class="md:col-span-3">
+        <h3 class="font-display text-sm font-semibold tracking-wide text-white uppercase">
+          Policies & Compliance
+        </h3>
+        <ul class="mt-4 space-y-3 text-sm text-slate-300">
+          {siteConfig.legalLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="underline decoration-white/25 underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-accent"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-5 text-xs leading-relaxed text-slate-400">
+          Mobile opt-in information and SMS consent are never shared with affiliates or third parties for their own use.
+        </p>
+      </div>
+    </div>
+    <div class="mt-8 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {currentYear} {siteConfig.legalName}. All rights reserved.</p>
+      <p class="font-mono tabular-nums">{siteConfig.recruitmentPhone}</p>
+    </div>
+  </div>
+</footer>

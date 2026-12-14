@@ -1,0 +1,395 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DriverApplicationForm from '../components/DriverApplicationForm.astro';
+import { siteConfig } from '../config/site';
+
+const services = [
+  {
+    name: 'Dry Van Full Truckload',
+    description:
+      'Consistent 53-foot enclosed trailer capacity for palletized commercial goods, retail distribution, and general commodities on interstate corridors.',
+    scope: '53-ft Air-Ride Dry Van · 48 States',
+  },
+  {
+    name: 'Dedicated Contract Freight',
+    description:
+      'Assigned trucks, predictable schedules, and recurring shipper lanes engineered for manufacturing plants and regional distribution centers.',
+    scope: 'Scheduled Multi-Stop & Round-Trip Lanes',
+  },
+  {
+    name: 'Regional & OTR Linehaul',
+    description:
+      'Midwest hub departures connecting East Coast, Southeast, and Western freight markets with live satellite tracking and on-time delivery discipline.',
+    scope: 'Direct Dispatch · Live ELD Visibility',
+  },
+  {
+    name: 'Expedited Time-Critical',
+    description:
+      'Priority point-to-point transport when production lines or dock appointments cannot slip, backed by 24/7 dispatch communication.',
+    scope: 'Direct Non-Stop Transit · Priority Routing',
+  },
+];
+
+const operationalFacts = [
+  { label: 'Operating Scope', value: 'Interstate 48-State Freight Corridors' },
+  { label: 'Equipment Class', value: 'Late-Model Sleeper Tractors & 53-ft Dry Vans' },
+  { label: 'Dispatch Support', value: 'Direct Dispatcher Access & Clear Load Planning' },
+  { label: 'Driver Recruiting', value: siteConfig.recruitmentPhone, isMono: true, href: siteConfig.recruitmentPhoneHref },
+];
+
+const driverBenefits = [
+  'Consistent interstate dry van freight with steady weekly mileage',
+  'Direct communication with experienced dispatchers — no call center maze',
+  'Well-maintained late-model sleeper tractors inspected on strict schedules',
+  'Transparent settlements and clear home-time coordination',
+];
+---
+
+<Layout
+  title={`${siteConfig.companyName} | American Freight Transportation & CDL Driver Careers`}
+  description={`${siteConfig.companyName} delivers dependable interstate dry van and dedicated freight services across the United States. Experienced CDL-A drivers can apply online or call ${siteConfig.recruitmentPhone}.`}
+>
+  <!-- 1. HOME / HERO SECTION -->
+  <section
+    id="home"
+    class="relative flex min-h-[92svh] items-end overflow-hidden bg-navy-deep pt-28 pb-16 sm:items-center sm:pt-32 sm:pb-24"
+  >
+    <!-- Full-Bleed Editorial Freight Photograph -->
+    <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+      <img
+        src="/images/hero-freight.jpg"
+        alt=""
+        data-hero-media
+        fetchpriority="high"
+        decoding="async"
+        class="h-full w-full object-cover object-[70%_center] sm:object-center"
+      />
+      <!-- Directional Scrim ensuring ≥10:1 text legibility on left while keeping truck gleaming on right -->
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-navy-deep/94 via-navy-deep/78 to-navy-deep/30"
+      ></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-transparent to-navy-deep/45 sm:from-navy-deep/40"
+      ></div>
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="max-w-2xl">
+        <h1
+          data-hero-enter
+          class="font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
+        >
+          Interstate Freight Built Around Reliable Drivers.
+        </h1>
+
+        <p
+          data-hero-enter
+          class="mt-6 max-w-xl text-base leading-relaxed text-slate-100 sm:text-lg"
+        >
+          {siteConfig.companyName} moves full truckload and dedicated freight across American highway corridors with late-model equipment, disciplined dispatch, and lasting careers for CDL-A professionals.
+        </p>
+
+        <div data-hero-enter class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#careers" class="btn-primary">
+            Apply to Drive
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+          <a href={siteConfig.recruitmentPhoneHref} class="btn-secondary-light font-mono tabular-nums">
+            <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            Call {siteConfig.recruitmentPhone}
+          </a>
+        </div>
+
+        <div
+          data-hero-enter
+          class="mt-12 grid gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-sm text-slate-300 sm:grid-cols-3"
+        >
+          <span class="flex items-center gap-4">
+            <span class="h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>48-State Interstate Authority</span>
+          </span>
+          <span class="flex items-center gap-4">
+            <span class="h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>53-ft Dry Van &amp; Dedicated Lanes</span>
+          </span>
+          <span class="flex items-center gap-4">
+            <span class="h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>Now Hiring Experienced CDL-A Drivers</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT US SECTION -->
+  <section id="about" class="scroll-mt-20 bg-ground py-24 lg:py-32">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="grid items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-6" data-reveal>
+          <h2 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+            About {siteConfig.companyName}
+          </h2>
+
+          <div class="mt-6 max-w-[62ch] space-y-4 text-base leading-relaxed text-ink-secondary">
+            <p>
+              {siteConfig.companyName} is a U.S. interstate trucking carrier focused on straightforward freight execution. Shippers rely on us for clean equipment and honest ETAs; drivers stay with us because dispatch respects their clock, their safety, and their livelihood.
+            </p>
+            <p>
+              Every load is planned around realistic transit windows, well-maintained tractors, and direct human communication from pickup through proof of delivery. No unnecessary layers, no broken promises on the road.
+            </p>
+          </div>
+
+          <!-- Ruled Operational Specifications -->
+          <dl class="mt-10 divide-y divide-border border-y border-border">
+            {operationalFacts.map((fact) => (
+              <div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <dt class="text-sm font-semibold text-ink">{fact.label}</dt>
+                <dd class:list={['text-sm text-ink-secondary sm:text-right', fact.isMono && 'font-mono tabular-nums']}>
+                  {fact.href ? (
+                    <a href={fact.href} class="font-semibold text-ink editorial-link">
+                      {fact.value}
+                    </a>
+                  ) : (
+                    fact.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="photo-frame aspect-[4/3] bg-surface-muted lg:aspect-auto lg:h-full" data-photo-reveal>
+            <img
+              src="/images/fleet-terminal.jpg"
+              alt="Semi trucks parked at a highway truck stop in twilight"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-[center_72%]"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TRANSPORTATION SERVICES SECTION -->
+  <section id="services" class="scroll-mt-20 border-y border-border bg-surface-muted py-24 lg:py-32">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="max-w-2xl" data-reveal>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+          Transportation Services
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
+          Dependable over-the-road and dedicated freight solutions tailored for commercial shippers, manufacturers, and freight brokers across the continental United States.
+        </p>
+      </div>
+
+      <!-- Structured Horizontal Editorial Ledger -->
+      <div class="mt-14 divide-y divide-border-strong border-y border-border-strong">
+        {services.map((service) => (
+          <div
+            data-service-row
+            class="grid gap-4 py-8 transition-colors duration-200 hover:bg-ground/60 sm:px-4 md:grid-cols-12 md:items-baseline md:gap-8"
+          >
+            <div class="md:col-span-4">
+              <h3 class="font-display text-xl font-bold text-ink sm:text-2xl">
+                {service.name}
+              </h3>
+            </div>
+            <div class="md:col-span-5">
+              <p class="text-sm leading-relaxed text-ink-secondary sm:text-base">
+                {service.description}
+              </p>
+            </div>
+            <div class="md:col-span-3">
+              <span class="font-mono text-xs font-medium tracking-wide text-ink-secondary uppercase">
+                {service.scope}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-4" data-reveal>
+        <p class="text-sm text-ink-secondary">
+          Looking for dedicated truckload capacity or lane availability?
+        </p>
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 font-display text-sm font-semibold text-ink editorial-link"
+        >
+          Contact Dispatch &amp; Operations
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CAREERS / DRIVER APPLICATION SECTION -->
+  <section id="careers" class="scroll-mt-20 bg-ground py-24 lg:py-32">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+        <!-- Left Column: Driver Opportunity & Direct Hotline -->
+        <div class="lg:col-span-5" data-reveal>
+          <h2 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+            Careers &amp; Driver Application
+          </h2>
+
+          <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+            We are hiring experienced CDL-A drivers who value clean equipment, steady miles, and straightforward communication. Apply online in under two minutes or speak directly with recruiting.
+          </p>
+
+          <div class="photo-frame mt-8 aspect-[4/3] bg-surface-muted" data-photo-reveal>
+            <img
+              src="/images/driver-inspection.jpg"
+              alt="Tanker semi truck hauling freight along an open interstate highway"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-center"
+            />
+          </div>
+
+          <ul class="mt-8 space-y-3.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
+            {driverBenefits.map((benefit) => (
+              <li class="flex items-start gap-3">
+                <svg class="mt-1 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>{benefit}</span>
+              </li>
+            ))}
+          </ul>
+
+          <!-- Recruitment Direct Line -->
+          <div class="mt-8 rounded-sm border border-border bg-surface p-6">
+            <h3 class="font-display text-base font-bold text-ink">
+              Driver Recruiting Hotline
+            </h3>
+            <p class="mt-1.5 text-sm text-ink-secondary">
+              Prefer to talk directly with a recruiter about lanes, pay structure, and orientation?
+            </p>
+            <a
+              href={siteConfig.recruitmentPhoneHref}
+              class="mt-4 inline-flex items-center gap-2.5 font-mono text-xl font-semibold text-accent tabular-nums transition-colors hover:text-accent-hover"
+            >
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              {siteConfig.recruitmentPhone}
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Driver Application Form -->
+        <div class="lg:col-span-7" data-reveal>
+          <DriverApplicationForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT US SECTION -->
+  <section id="contact" class="scroll-mt-20 bg-navy py-24 text-white lg:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5" data-reveal>
+          <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+            Contact Us
+          </h2>
+          <p class="mt-5 max-w-md text-base leading-relaxed text-slate-300">
+            Reach our recruiting desk or operations team directly by phone or email for driver applications, orientation scheduling, and freight inquiries.
+          </p>
+          <div class="mt-8">
+            <a href={siteConfig.recruitmentPhoneHref} class="btn-primary font-mono tabular-nums">
+              Call Recruiting {siteConfig.recruitmentPhone}
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7" data-reveal>
+          <dl class="grid gap-px overflow-hidden rounded-sm border border-white/15 bg-white/15 sm:grid-cols-2">
+            <div class="bg-navy p-6 sm:p-8">
+              <dt class="text-xs font-semibold tracking-wider text-slate-400 uppercase">
+                Company
+              </dt>
+              <dd class="mt-2 font-display text-lg font-bold text-white">
+                {siteConfig.legalName}
+              </dd>
+              <dd class="mt-1 text-sm text-slate-300">
+                {siteConfig.address}
+              </dd>
+            </div>
+
+            <div class="bg-navy p-6 sm:p-8">
+              <dt class="text-xs font-semibold tracking-wider text-slate-400 uppercase">
+                Recruitment Line
+              </dt>
+              <dd class="mt-2">
+                <a
+                  href={siteConfig.recruitmentPhoneHref}
+                  class="font-mono text-lg font-semibold text-white tabular-nums underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-accent"
+                >
+                  {siteConfig.recruitmentPhone}
+                </a>
+              </dd>
+              <dd class="mt-1 text-sm text-slate-300">
+                Direct line for CDL driver applicants
+              </dd>
+            </div>
+
+            <div class="bg-navy p-6 sm:p-8">
+              <dt class="text-xs font-semibold tracking-wider text-slate-400 uppercase">
+                Business Email
+              </dt>
+              <dd class="mt-2">
+                <a
+                  href={siteConfig.emailHref}
+                  class="text-base font-semibold break-all text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-accent"
+                >
+                  {siteConfig.email}
+                </a>
+              </dd>
+              <dd class="mt-1 text-sm text-slate-300">
+                Recruiting, dispatch &amp; compliance inquiries
+              </dd>
+            </div>
+
+            <div class="bg-navy p-6 sm:p-8">
+              <dt class="text-xs font-semibold tracking-wider text-slate-400 uppercase">
+                Office Hours
+              </dt>
+              <dd class="mt-2 text-base font-semibold text-white">
+                {siteConfig.dispatchHours}
+              </dd>
+              <dd class="mt-1 text-sm text-slate-300">
+                Main Phone:{' '}
+                <a href={siteConfig.mainPhoneHref} class="font-mono tabular-nums text-white hover:underline">
+                  {siteConfig.mainPhone}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { initSiteAnimations } from '../scripts/animations';
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSiteAnimations);
+  } else {
+    initSiteAnimations();
+  }
+</script>

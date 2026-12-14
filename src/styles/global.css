@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color Palette — Industrial American Freight Editorial */
+  --color-ground: #F7F6F2;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #ECEAE3;
+  --color-navy: #0D1B2A;
+  --color-navy-deep: #07101A;
+  --color-navy-soft: #1B2D42;
+  --color-ink: #0D1B2A;
+  --color-ink-secondary: #3E4C5E;
+  --color-ink-muted: #5C6B7D;
+  --color-border: #D9D6CC;
+  --color-border-strong: #B8B3A4;
+  --color-accent: #B84714;
+  --color-accent-hover: #96380E;
+  --color-accent-soft: #FBF1EB;
+  --color-success: #166534;
+  --color-success-soft: #ECFDF3;
+  --color-danger: #B91C1C;
+  --color-danger-soft: #FEF2F2;
+
+  /* Typography */
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: var(--color-navy-soft) var(--color-ground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  /* Themed browser surfaces */
+  ::selection {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-accent);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ground);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border: 2px solid var(--color-ground);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-navy-soft);
+}
+
+/* Interactive button tactile press & link underlines */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  padding: 0.9375rem 1.75rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(13, 27, 42, 0.28);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  padding: 0.9375rem 1.75rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-secondary-light:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.58);
+  transform: translateY(-1px);
+}
+
+.btn-secondary-light:active {
+  transform: translateY(0);
+}
+
+/* Smooth photo hover zoom inside frame */
+.photo-frame {
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+
+.photo-frame img {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-frame:hover img {
+  transform: scale(1.025);
+}
+
+/* Underlined editorial text links */
+.editorial-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: currentColor;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.editorial-link:hover {
+  color: var(--color-accent);
+}

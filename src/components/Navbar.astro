@@ -1,0 +1,172 @@
+---
+import { siteConfig } from '../config/site';
+
+interface Props {
+  solid?: boolean;
+}
+
+const { solid = false } = Astro.props;
+---
+
+<header
+  id="site-header"
+  data-solid={solid ? 'true' : 'false'}
+  class:list={[
+    'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+    solid
+      ? 'bg-navy text-white border-b border-white/10'
+      : 'bg-transparent text-white',
+  ]}
+>
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+    <!-- Brand Mark -->
+    <a
+      href="/#home"
+      class="group inline-flex items-center gap-3 focus-visible:rounded-sm"
+      aria-label={`${siteConfig.companyName} — Home`}
+    >
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-sm bg-accent text-white transition-transform duration-200 group-hover:scale-[1.03]"
+        aria-hidden="true"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+          <path d="M3 7l4.5 10L12 7l4.5 10L21 7" />
+        </svg>
+      </span>
+      <span class="font-display text-lg font-bold tracking-tight text-white">
+        {siteConfig.companyName}
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary navigation" class="hidden items-center gap-8 md:flex">
+      {siteConfig.navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-medium text-white/85 transition-colors duration-150 hover:text-white"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Desktop Direct Phone + Apply CTA -->
+    <div class="hidden items-center gap-5 md:flex">
+      <a
+        href={siteConfig.recruitmentPhoneHref}
+        class="inline-flex items-center gap-2 font-mono text-sm font-medium text-white/90 tabular-nums transition-colors duration-150 hover:text-white"
+      >
+        <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>{siteConfig.recruitmentPhone}</span>
+      </a>
+      <a
+        href="/#careers"
+        class="inline-flex items-center justify-center rounded-sm bg-accent px-4 py-2.5 font-display text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-hover"
+      >
+        Apply to Drive
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      aria-label="Toggle navigation menu"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-white/20 text-white transition-colors hover:bg-white/10 md:hidden"
+    >
+      <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+      <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden border-t border-white/10 bg-navy-deep px-5 py-6 md:hidden"
+  >
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+      {siteConfig.navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="mobile-nav-link rounded-sm px-3 py-3 text-base font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <div class="mt-5 flex flex-col gap-3 border-t border-white/10 pt-5">
+      <a
+        href={siteConfig.recruitmentPhoneHref}
+        class="inline-flex items-center gap-2.5 px-3 py-2 font-mono text-sm font-medium text-white/90 tabular-nums"
+      >
+        <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        Recruitment: {siteConfig.recruitmentPhone}
+      </a>
+      <a href="/#careers" class="mobile-nav-link btn-primary w-full text-center">
+        Apply to Drive
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  const isAlwaysSolid = header?.dataset.solid === 'true';
+
+  function updateHeaderStyle() {
+    if (!header || isAlwaysSolid) return;
+    const scrolled = window.scrollY > 40;
+    header.classList.toggle('bg-navy/95', scrolled);
+    header.classList.toggle('backdrop-blur-md', scrolled);
+    header.classList.toggle('border-b', scrolled);
+    header.classList.toggle('border-white/10', scrolled);
+    header.classList.toggle('bg-transparent', !scrolled);
+  }
+
+  updateHeaderStyle();
+  window.addEventListener('scroll', updateHeaderStyle, { passive: true });
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !drawer || !iconOpen || !iconClose) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    drawer.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+    if (header && !isAlwaysSolid) {
+      if (open) {
+        header.classList.add('bg-navy');
+      } else {
+        header.classList.remove('bg-navy');
+        updateHeaderStyle();
+      }
+    }
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+</script>

@@ -1,0 +1,463 @@
+---
+import { siteConfig } from '../config/site';
+---
+
+<div class="rounded-sm border border-border bg-surface p-6 shadow-sm sm:p-8 lg:p-10">
+  <div class="mb-7 border-b border-border pb-6">
+    <h3 class="font-display text-2xl font-bold text-ink">
+      Apply Online
+    </h3>
+    <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+      Complete the form below to connect with our recruiting team. All required fields are marked with an asterisk (*).
+    </p>
+  </div>
+
+  <!-- Confirmation State (Hidden until valid submit) -->
+  <div
+    id="application-success"
+    class="hidden rounded-sm border border-success/25 bg-success-soft p-6 text-ink"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="flex items-start gap-3.5">
+      <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-success text-white" aria-hidden="true">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </span>
+      <div>
+        <h4 class="font-display text-lg font-bold text-ink">
+          Application Received
+        </h4>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+          Thank you, <span id="confirm-name" class="font-semibold text-ink"></span>. Your driver inquiry has been recorded for the {siteConfig.companyName} recruiting team.
+        </p>
+        <dl class="mt-4 space-y-1.5 border-t border-success/20 pt-4 text-xs text-ink-secondary">
+          <div class="flex flex-wrap justify-between gap-2">
+            <dt class="font-medium text-ink">SMS Consent Status:</dt>
+            <dd id="confirm-sms" class="font-mono text-ink"></dd>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2">
+            <dt class="font-medium text-ink">Recorded At:</dt>
+            <dd id="confirm-time" class="font-mono tabular-nums text-ink"></dd>
+          </div>
+        </dl>
+        <p class="mt-4 text-sm text-ink-secondary">
+          Need to speak with recruiting directly? Call{' '}
+          <a
+            href={siteConfig.recruitmentPhoneHref}
+            class="font-mono font-semibold text-ink tabular-nums editorial-link"
+          >
+            {siteConfig.recruitmentPhone}
+          </a>.
+        </p>
+        <button
+          type="button"
+          id="reset-application-btn"
+          class="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-sm border border-border-strong bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-muted"
+        >
+          Submit Another Application
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Form -->
+  <form
+    id="driver-application-form"
+    data-endpoint={siteConfig.formEndpoint}
+    data-company={siteConfig.companyName}
+    novalidate
+    class="space-y-5"
+  >
+    <!-- Form-level alert for submission errors -->
+    <div
+      id="form-global-error"
+      class="hidden rounded-sm border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger"
+      role="alert"
+    ></div>
+
+    <!-- Name Row -->
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="firstName" class="block text-sm font-semibold text-ink">
+          First Name <span class="text-accent" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="firstName"
+          name="firstName"
+          autocomplete="given-name"
+          required
+          placeholder="Michael"
+          aria-describedby="firstName-error"
+          class="mt-1.5 block w-full rounded-sm border border-border-strong bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/70 transition-colors focus:border-navy focus:outline-none"
+        />
+        <p id="firstName-error" class="mt-1.5 hidden text-xs font-medium text-danger" role="alert"></p>
+      </div>
+
+      <div>
+        <label for="lastName" class="block text-sm font-semibold text-ink">
+          Last Name <span class="text-accent" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="lastName"
+          name="lastName"
+          autocomplete="family-name"
+          required
+          placeholder="Reynolds"
+          aria-describedby="lastName-error"
+          class="mt-1.5 block w-full rounded-sm border border-border-strong bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/70 transition-colors focus:border-navy focus:outline-none"
+        />
+        <p id="lastName-error" class="mt-1.5 hidden text-xs font-medium text-danger" role="alert"></p>
+      </div>
+    </div>
+
+    <!-- Phone Number -->
+    <div>
+      <label for="phone" class="block text-sm font-semibold text-ink">
+        Phone Number <span class="text-accent" aria-hidden="true">*</span>
+      </label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        autocomplete="tel-national"
+        inputmode="tel"
+        required
+        placeholder="(555) 234-5678"
+        aria-describedby="phone-error"
+        class="mt-1.5 block w-full rounded-sm border border-border-strong bg-white px-3.5 py-2.5 font-mono text-base tabular-nums text-ink placeholder:font-sans placeholder:text-ink-muted/70 transition-colors focus:border-navy focus:outline-none"
+      />
+      <p id="phone-error" class="mt-1.5 hidden text-xs font-medium text-danger" role="alert"></p>
+    </div>
+
+    <!-- Optional SMS Consent Checkbox (Unchecked by default, directly below Phone field per RingCentral requirements) -->
+    <div class="rounded-sm border border-border bg-ground p-4 sm:p-5">
+      <label for="smsConsent" class="flex cursor-pointer items-start gap-3.5">
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center pt-0.5">
+          <input
+            type="checkbox"
+            id="smsConsent"
+            name="smsConsent"
+            value="opted_in"
+            class="h-5 w-5 cursor-pointer rounded-xs border-border-strong accent-accent"
+          />
+        </span>
+        <span class="space-y-2.5 text-xs leading-relaxed text-ink-secondary sm:text-[13px]">
+          <span class="block font-medium text-ink">
+            I agree to receive SMS messages from {siteConfig.companyName} regarding driver applications, employment inquiries, interview scheduling, orientation, and onboarding.
+          </span>
+          <span class="block">
+            Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe or HELP for assistance. Consent is optional and is not a condition of employment.
+          </span>
+          <span class="block">
+            Please review our{' '}
+            <a href="/privacy-policy" class="font-semibold text-ink editorial-link">
+              Privacy Policy
+            </a>{' '}
+            and{' '}
+            <a href="/sms-terms" class="font-semibold text-ink editorial-link">
+              SMS Terms &amp; Conditions
+            </a>.
+          </span>
+        </span>
+      </label>
+    </div>
+
+    <!-- Email Address -->
+    <div>
+      <label for="email" class="block text-sm font-semibold text-ink">
+        Email Address <span class="text-accent" aria-hidden="true">*</span>
+      </label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        autocomplete="email"
+        required
+        placeholder="driver@example.com"
+        aria-describedby="email-error"
+        class="mt-1.5 block w-full rounded-sm border border-border-strong bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/70 transition-colors focus:border-navy focus:outline-none"
+      />
+      <p id="email-error" class="mt-1.5 hidden text-xs font-medium text-danger" role="alert"></p>
+    </div>
+
+    <!-- CDL Experience & ZIP Code Row -->
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="cdlExperience" class="block text-sm font-semibold text-ink">
+          Years of CDL Experience <span class="text-accent" aria-hidden="true">*</span>
+        </label>
+        <div class="relative mt-1.5">
+          <select
+            id="cdlExperience"
+            name="cdlExperience"
+            required
+            aria-describedby="cdlExperience-error"
+            class="block h-[46px] w-full cursor-pointer appearance-none rounded-sm border border-border-strong bg-white py-2.5 pr-10 pl-3.5 text-base text-ink transition-colors focus:border-navy focus:outline-none"
+          >
+            <option value="">Select experience</option>
+            <option value="Less than 1 year">Less than 1 year</option>
+            <option value="1-2 years">1 – 2 years</option>
+            <option value="3-5 years">3 – 5 years</option>
+            <option value="6-10 years">6 – 10 years</option>
+            <option value="10+ years">10+ years</option>
+          </select>
+          <svg
+            class="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+        <p id="cdlExperience-error" class="mt-1.5 hidden text-xs font-medium text-danger" role="alert"></p>
+      </div>
+
+      <div>
+        <label for="zipCode" class="block text-sm font-semibold text-ink">
+          ZIP Code <span class="text-accent" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="zipCode"
+          name="zipCode"
+          autocomplete="postal-code"
+          inputmode="numeric"
+          maxlength="10"
+          required
+          placeholder="60607"
+          aria-describedby="zipCode-error"
+          class="mt-1.5 block h-[46px] w-full rounded-sm border border-border-strong bg-white px-3.5 py-2.5 font-mono text-base tabular-nums text-ink placeholder:font-sans placeholder:text-ink-muted/70 transition-colors focus:border-navy focus:outline-none"
+        />
+        <p id="zipCode-error" class="mt-1.5 hidden text-xs font-medium text-danger" role="alert"></p>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="pt-2">
+      <button
+        type="submit"
+        id="submit-application-btn"
+        class="btn-primary w-full py-3.5 text-base disabled:cursor-not-allowed disabled:opacity-65"
+      >
+        <span id="submit-btn-label">Submit Driver Application</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Policy Links Beside Form -->
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4 text-xs text-ink-muted">
+      <span>Submitting this form does not require SMS opt-in.</span>
+      <div class="flex items-center gap-4">
+        <a href="/privacy-policy" class="font-medium text-ink-secondary editorial-link">
+          Privacy Policy
+        </a>
+        <a href="/sms-terms" class="font-medium text-ink-secondary editorial-link">
+          SMS Terms &amp; Conditions
+        </a>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('driver-application-form') as HTMLFormElement | null;
+  const successBox = document.getElementById('application-success');
+  const globalError = document.getElementById('form-global-error');
+  const submitBtn = document.getElementById('submit-application-btn') as HTMLButtonElement | null;
+  const submitLabel = document.getElementById('submit-btn-label');
+  const resetBtn = document.getElementById('reset-application-btn');
+  const confirmName = document.getElementById('confirm-name');
+  const confirmSms = document.getElementById('confirm-sms');
+  const confirmTime = document.getElementById('confirm-time');
+  const phoneInput = document.getElementById('phone') as HTMLInputElement | null;
+
+  // Gentle US phone number formatting while typing
+  phoneInput?.addEventListener('input', (e) => {
+    const target = e.target as HTMLInputElement;
+    const digits = target.value.replace(/\D/g, '').slice(0, 10);
+    if (digits.length === 0) {
+      target.value = '';
+    } else if (digits.length <= 3) {
+      target.value = `(${digits}`;
+    } else if (digits.length <= 6) {
+      target.value = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+    } else {
+      target.value = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+    }
+  });
+
+  function setFieldError(fieldId: string, message: string) {
+    const input = document.getElementById(fieldId) as HTMLInputElement | HTMLSelectElement | null;
+    const errEl = document.getElementById(`${fieldId}-error`);
+    if (!input || !errEl) return;
+
+    if (message) {
+      input.setAttribute('aria-invalid', 'true');
+      input.classList.add('border-danger');
+      input.classList.remove('border-border-strong');
+      errEl.textContent = message;
+      errEl.classList.remove('hidden');
+    } else {
+      input.removeAttribute('aria-invalid');
+      input.classList.remove('border-danger');
+      input.classList.add('border-border-strong');
+      errEl.textContent = '';
+      errEl.classList.add('hidden');
+    }
+  }
+
+  function validateForm(): { valid: boolean; firstInvalid: HTMLElement | null } {
+    if (!form) return { valid: false, firstInvalid: null };
+
+    let firstInvalid: HTMLElement | null = null;
+    const check = (id: string, condition: boolean, msg: string) => {
+      if (!condition) {
+        setFieldError(id, msg);
+        if (!firstInvalid) firstInvalid = document.getElementById(id);
+      } else {
+        setFieldError(id, '');
+      }
+    };
+
+    const firstName = (form.elements.namedItem('firstName') as HTMLInputElement).value.trim();
+    const lastName = (form.elements.namedItem('lastName') as HTMLInputElement).value.trim();
+    const phoneDigits = (form.elements.namedItem('phone') as HTMLInputElement).value.replace(/\D/g, '');
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const cdlExperience = (form.elements.namedItem('cdlExperience') as HTMLSelectElement).value;
+    const zipCode = (form.elements.namedItem('zipCode') as HTMLInputElement).value.trim();
+
+    check('firstName', firstName.length >= 2, 'Please enter your first name.');
+    check('lastName', lastName.length >= 2, 'Please enter your last name.');
+    check('phone', phoneDigits.length === 10 || (phoneDigits.length === 11 && phoneDigits.startsWith('1')), 'Please enter a valid 10-digit U.S. phone number.');
+    check('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), 'Please enter a valid email address.');
+    check('cdlExperience', cdlExperience.length > 0, 'Please select your years of CDL experience.');
+    check('zipCode', /^\d{5}(-\d{4})?$/.test(zipCode), 'Please enter a valid 5-digit U.S. ZIP code.');
+
+    return { valid: firstInvalid === null, firstInvalid };
+  }
+
+  // Clear field errors on user edit
+  ['firstName', 'lastName', 'phone', 'email', 'cdlExperience', 'zipCode'].forEach((id) => {
+    const el = document.getElementById(id);
+    el?.addEventListener('input', () => setFieldError(id, ''));
+    el?.addEventListener('change', () => setFieldError(id, ''));
+  });
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (globalError) {
+      globalError.classList.add('hidden');
+      globalError.textContent = '';
+    }
+
+    const { valid, firstInvalid } = validateForm();
+    if (!valid) {
+      firstInvalid?.focus();
+      return;
+    }
+
+    const firstName = (form.elements.namedItem('firstName') as HTMLInputElement).value.trim();
+    const lastName = (form.elements.namedItem('lastName') as HTMLInputElement).value.trim();
+    const phone = (form.elements.namedItem('phone') as HTMLInputElement).value.trim();
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const cdlExperience = (form.elements.namedItem('cdlExperience') as HTMLSelectElement).value;
+    const zipCode = (form.elements.namedItem('zipCode') as HTMLInputElement).value.trim();
+    const smsConsent = (form.elements.namedItem('smsConsent') as HTMLInputElement).checked;
+    const submittedAt = new Date().toISOString();
+
+    const payload = {
+      firstName,
+      lastName,
+      phone,
+      email,
+      cdlExperience,
+      zipCode,
+      smsConsent,
+      smsConsentTimestamp: smsConsent ? submittedAt : null,
+      smsConsentDisclosureVersion: 'Win Win Logistics A2P-10DLC v1',
+      submittedAt,
+      sourceUrl: window.location.href,
+    };
+
+    if (submitBtn && submitLabel) {
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Submitting Application...';
+    }
+
+    const endpoint = form.dataset.endpoint?.trim();
+
+    try {
+      if (endpoint) {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) {
+          throw new Error('Submission service returned an error.');
+        }
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 350));
+      }
+
+      // Store local record of SMS consent evidence for verification
+      try {
+        const existing = JSON.parse(sessionStorage.getItem('wwl_consent_log') || '[]');
+        existing.push(payload);
+        sessionStorage.setItem('wwl_consent_log', JSON.stringify(existing));
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+
+      if (confirmName) confirmName.textContent = `${firstName} ${lastName}`;
+      if (confirmSms) {
+        confirmSms.textContent = smsConsent
+          ? 'Opted In (Voluntary)'
+          : 'Not Selected (Optional)';
+      }
+      if (confirmTime) {
+        confirmTime.textContent = new Date(submittedAt).toLocaleString('en-US', {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        });
+      }
+
+      form.classList.add('hidden');
+      successBox?.classList.remove('hidden');
+      successBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch {
+      if (globalError) {
+        globalError.textContent =
+          'We could not submit your application right now. Please try again or call recruiting directly.';
+        globalError.classList.remove('hidden');
+      }
+    } finally {
+      if (submitBtn && submitLabel) {
+        submitBtn.disabled = false;
+        submitLabel.textContent = 'Submit Driver Application';
+      }
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    form?.reset();
+    successBox?.classList.add('hidden');
+    form?.classList.remove('hidden');
+    document.getElementById('firstName')?.focus();
+  });
+</script>
