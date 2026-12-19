@@ -8,7 +8,7 @@
  */
 export const siteConfig = {
   companyName: 'Win Win Logistics',
-  legalName: 'Win Win Logistics',
+  legalName: 'Win Win Logistics LLC',
   tagline: 'Interstate Freight & Dedicated Carrier Operations',
 
   // Recruitment line confirmed in client brief
@@ -20,9 +20,10 @@ export const siteConfig = {
   mainPhoneHref: 'tel:+18352010931',
   email: 'recruiting@winwinlogistics.com',
   emailHref: 'mailto:recruiting@winwinlogistics.com',
-  address: 'Midwest Operations Terminal, Chicago, IL',
+  // Official registered address per FMCSA SAFER (USDOT 8999094)
+  address: '1240 Win Dr Unit 105, Bethlehem, PA 18017-7061',
 
-  dispatchHours: 'Monday – Saturday, 7:00 AM – 7:00 PM CST',
+  dispatchHours: 'Monday – Saturday, 7:00 AM – 7:00 PM ET',
 
   /**
    * Optional static form submission endpoint (e.g. Formspree or Web3Forms).
